@@ -7,6 +7,7 @@ const config: Config = {
   ],
   theme: {
     extend: {
+      aspectRatio: { portrait: '9 / 16' },
       colors: {
         academy: {
           page: 'var(--academy-page)',
