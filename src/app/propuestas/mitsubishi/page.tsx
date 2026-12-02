@@ -1,11 +1,18 @@
-import { Proposal } from './proposal';
+import type { Metadata } from 'next';
+import { Proposal } from '../_components/Proposal';
+import { mitsubishi } from './content';
+
+export const metadata: Metadata = { title: `Fuera de Ruta — Cluster × ${mitsubishi.brand}` };
 
 export default function Page() {
-  return (
-    <Proposal
-      videoUrl={process.env.NEXT_PUBLIC_MITSUBISHI_VIDEO_URL || undefined}
-      captionsUrl={process.env.NEXT_PUBLIC_MITSUBISHI_CAPTIONS_URL || ''}
-      contactUrl={`https://wa.me/50495876851?text=${encodeURIComponent('Hola, me gustaría conversar sobre la propuesta Fuera de Ruta para Mitsubishi.')}`}
-    />
-  );
+  const src = process.env.NEXT_PUBLIC_MITSUBISHI_VIDEO_URL || mitsubishi.video.src;
+  const keepOriginalFraming = src === mitsubishi.video.src;
+  const video = {
+    src,
+    captionsUrl: process.env.NEXT_PUBLIC_MITSUBISHI_CAPTIONS_URL || undefined,
+    durationSeconds: keepOriginalFraming ? mitsubishi.video.durationSeconds : undefined,
+    cropPortrait: keepOriginalFraming,
+  };
+
+  return <Proposal data={{ ...mitsubishi, video }} />;
 }

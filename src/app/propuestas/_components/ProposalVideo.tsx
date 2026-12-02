@@ -4,8 +4,6 @@ import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { VStack } from '@astryxdesign/core/Layout';
 import { trackEvent } from '@/lib/analytics';
 
-const bundledVideo = '/assets/mitsubishi/fuera-de-ruta-presentacion.mp4';
-const bundledDuration = 116.733333;
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 const control = `grid size-11 shrink-0 place-items-center rounded-academy-full text-paper/85 hover:bg-paper/10 hover:text-paper ${focus}`;
 const slider = 'relative h-8 w-full cursor-pointer appearance-none bg-transparent disabled:cursor-default [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-thumb]:-mt-1 [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-academy-full [&::-webkit-slider-thumb]:bg-paper [&::-moz-range-track]:h-1 [&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-academy-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-paper';
@@ -15,10 +13,19 @@ function timeLabel(value: number) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
-  videoUrl?: string;
-  captionsUrl: string;
+export type ProposalVideoData = {
+  src: string;
+  captionsUrl?: string;
+  durationSeconds?: number;
+  cropPortrait?: boolean;
+};
+
+export function ProposalVideo({ media, client, playEvent }: {
+  media: ProposalVideoData;
+  client: string;
+  playEvent: string;
 }) {
+  const { src, captionsUrl, durationSeconds = 0, cropPortrait } = media;
   const video = useRef<HTMLVideoElement>(null);
   const player = useRef<HTMLElement>(null);
   const cover = useRef<HTMLElement>(null);
@@ -32,7 +39,7 @@ export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
   const [error, setError] = useState(false);
   const [captions, setCaptions] = useState(Boolean(captionsUrl));
 
-  const total = duration || (videoUrl === bundledVideo ? bundledDuration : 0);
+  const total = duration || durationSeconds;
   const currentLabel = timeLabel(current);
   const durationLabel = total ? timeLabel(total) : '–:––';
 
@@ -106,22 +113,22 @@ export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
       as="figure"
       ref={player}
       gap={0}
-      aria-label="Presentación de Fuera de Ruta para Mitsubishi Honduras"
+      aria-label={`Presentación de Fuera de Ruta para ${client}`}
       className="group m-0 w-full min-w-0 overflow-hidden bg-ink-950 text-paper"
     >
       <section className="relative aspect-square w-full overflow-hidden bg-ink-850 sm:aspect-proposal-video group-[:fullscreen]:min-h-0 group-[:fullscreen]:flex-1 group-[:fullscreen]:aspect-auto">
         <video
           ref={video}
-          src={videoUrl}
+          src={src}
           playsInline
           preload="metadata"
-          className={`absolute inset-0 size-full ${videoUrl === bundledVideo ? 'object-cover object-proposal-speaker' : 'object-contain'} group-[:fullscreen]:object-contain group-[:fullscreen]:object-center`}
+          className={`absolute inset-0 size-full ${cropPortrait ? 'object-cover object-proposal-speaker' : 'object-contain'} group-[:fullscreen]:object-contain group-[:fullscreen]:object-center`}
           onLoadedMetadata={(event) => updateDuration(event.currentTarget)}
           onDurationChange={(event) => updateDuration(event.currentTarget)}
           onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)}
           onPlay={() => {
             setPlaying(true);
-            trackEvent('mitsubishi_video_play');
+            trackEvent(playEvent);
           }}
           onPlaying={revealVideo}
           onPause={() => setPlaying(false)}
@@ -142,7 +149,7 @@ export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
         >
           <hr className="h-1 w-9 border-0 bg-red-600" />
           <p className="font-display text-6xl leading-none sm:text-7xl xl:text-8xl">FUERA DE<br />RUTA</p>
-          <p className="max-w-md text-balance text-sm leading-relaxed text-paper/80 sm:text-base">Propuesta de Cluster para Mitsubishi Honduras</p>
+          <p className="max-w-md text-balance text-sm leading-relaxed text-paper/80 sm:text-base">Propuesta de Cluster para {client}</p>
         </VStack>
       </section>
 
@@ -235,7 +242,7 @@ export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
 
         {error && (
           <p role="alert" className="pb-3 text-sm">
-            No se pudo reproducir el video. <a className={`underline ${focus}`} href={videoUrl}>Abrir video</a>
+            No se pudo reproducir el video. <a className={`underline ${focus}`} href={src}>Abrir video</a>
           </p>
         )}
       </VStack>
