@@ -12,6 +12,7 @@ function timeLabel(value: number) {
 export function ProposalVideo({ videoUrl, captionsUrl }: { videoUrl: string; captionsUrl: string }) {
   const video = useRef<HTMLVideoElement>(null);
   const player = useRef<HTMLElement>(null);
+  const pointerStarted = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(false);
@@ -32,12 +33,13 @@ export function ProposalVideo({ videoUrl, captionsUrl }: { videoUrl: string; cap
   }
 
   function onPlay() {
-    if (!started && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    if (!started && pointerStarted.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
       video.current?.animate(
         [{ opacity: 0.25, transform: 'scale(0.92)' }, { opacity: 1, transform: 'scale(1)' }],
-        { duration: 850, easing: 'cubic-bezier(.22,1,.36,1)' },
+        { duration: 280, easing: 'cubic-bezier(.23,1,.32,1)' },
       );
     }
+    pointerStarted.current = false;
     setStarted(true);
     setPlaying(true);
     setError(false);
@@ -54,11 +56,11 @@ export function ProposalVideo({ videoUrl, captionsUrl }: { videoUrl: string; cap
       <section className="order-1 mx-auto w-full max-w-xs md:order-2">
         <section ref={player} className="relative aspect-portrait overflow-hidden bg-ink-950" aria-label="Reproductor de video">
           <video ref={video} playsInline preload="metadata" poster="/assets/mitsubishi/presentacion-portada.webp" className="h-full w-full object-contain" onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)} onDurationChange={(event) => { if (Number.isFinite(event.currentTarget.duration)) setDuration(event.currentTarget.duration); }} onTimeUpdate={(event) => { setCurrent(event.currentTarget.currentTime); if (Number.isFinite(event.currentTarget.duration) && !duration) setDuration(event.currentTarget.duration); }} onPlay={onPlay} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onVolumeChange={(event) => setMuted(event.currentTarget.muted)} onError={() => setError(true)}><source src={videoUrl} />{captionsUrl && <track kind="captions" src={captionsUrl} srcLang="es" label="Español" default />} Su navegador no admite video.</video>
-          {!started && <button type="button" onClick={togglePlay} aria-label="Reproducir presentación" className="absolute inset-0 flex items-end justify-center bg-ink-950/10 pb-28 focus-visible:outline focus-visible:outline-4 focus-visible:outline-white"><b aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-academy-full border border-white/80 bg-ink-950/70 text-white shadow-lg transition-transform hover:scale-110 motion-reduce:transition-none"><svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor"><path d="M8 4.5v15l12-7.5z" /></svg></b></button>}
+          {!started && <button type="button" onPointerDown={() => { pointerStarted.current = true; }} onKeyDown={() => { pointerStarted.current = false; }} onClick={togglePlay} aria-label="Reproducir presentación" className="absolute inset-0 flex items-end justify-center bg-ink-950/10 pb-28 focus-visible:outline focus-visible:outline-4 focus-visible:outline-white"><b aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-academy-full border border-white/80 bg-ink-950/70 text-white shadow-lg transition-transform hover:scale-110 motion-reduce:transition-none"><svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor"><path d="M8 4.5v15l12-7.5z" /></svg></b></button>}
           <section className="absolute inset-x-0 bottom-0 bg-ink-950/90 px-3 pb-2 pt-3" aria-label="Controles de reproducción">
             <input type="range" min={0} max={Number.isFinite(duration) && duration > 0 ? duration : 0} step="0.1" value={Math.min(current, duration || 0)} onChange={(event) => { if (video.current) video.current.currentTime = Number(event.target.value); }} aria-label="Posición del video" aria-valuetext={`${timeLabel(current)} de ${timeLabel(duration)}`} className="block w-full accent-red-600" />
             <section className="mt-1 flex items-center gap-1">
-              <button type="button" onClick={togglePlay} aria-label={playing ? 'Pausar' : 'Reproducir'} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-academy-full hover:bg-paper/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">{playing ? <path d="M6 4h4v16H6zm8 0h4v16h-4z" /> : <path d="M7 4v16l13-8z" />}</svg></button>
+              <button type="button" onPointerDown={() => { pointerStarted.current = true; }} onKeyDown={() => { pointerStarted.current = false; }} onClick={togglePlay} aria-label={playing ? 'Pausar' : 'Reproducir'} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-academy-full hover:bg-paper/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">{playing ? <path d="M6 4h4v16H6zm8 0h4v16h-4z" /> : <path d="M7 4v16l13-8z" />}</svg></button>
               <p className="flex-1 whitespace-nowrap font-mono text-xs tabular-nums text-white">{timeLabel(current)} / {timeLabel(duration)}</p>
               <button type="button" onClick={() => { if (video.current) video.current.muted = !video.current.muted; }} aria-label={muted ? 'Activar sonido' : 'Silenciar'} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-academy-full hover:bg-paper/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z" />{muted ? <path d="m17 9 4 6m0-6-4 6" /> : <path d="M16 9c1.5 1.5 1.5 4.5 0 6m2-9c3 3 3 9 0 12" />}</svg></button>
               {captionsUrl && <button type="button" aria-label={captions ? 'Ocultar subtítulos' : 'Mostrar subtítulos'} aria-pressed={captions} onClick={() => { const track = video.current?.textTracks[0]; if (track) { track.mode = captions ? 'hidden' : 'showing'; setCaptions(!captions); } }} className="h-11 px-2 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">CC</button>}
