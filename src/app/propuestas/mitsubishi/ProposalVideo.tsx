@@ -1,75 +1,243 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import Image from 'next/image';
+import { useEffect, useRef, useState, type MouseEvent } from 'react';
+import { VStack } from '@astryxdesign/core/Layout';
 import { trackEvent } from '@/lib/analytics';
 
+const bundledVideo = '/assets/mitsubishi/fuera-de-ruta-presentacion.mp4';
+const bundledDuration = 116.733333;
+const poster = '/assets/mitsubishi/presentacion-portada.webp';
+const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
+const control = `grid size-11 shrink-0 place-items-center rounded-academy-full text-paper/85 hover:bg-paper/10 hover:text-paper ${focus}`;
+const slider = 'relative h-8 w-full cursor-pointer appearance-none bg-transparent disabled:cursor-default [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-thumb]:-mt-1 [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-academy-full [&::-webkit-slider-thumb]:bg-paper [&::-moz-range-track]:h-1 [&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-academy-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-paper';
+
 function timeLabel(value: number) {
-  if (!Number.isFinite(value)) return '0:00';
   const seconds = Math.floor(value);
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
 }
 
-export function ProposalVideo({ videoUrl, captionsUrl }: { videoUrl: string; captionsUrl: string }) {
+export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
+  videoUrl?: string;
+  captionsUrl: string;
+}) {
   const video = useRef<HTMLVideoElement>(null);
   const player = useRef<HTMLElement>(null);
+  const cover = useRef<HTMLImageElement>(null);
   const pointerStarted = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
   const [muted, setMuted] = useState(false);
+  const [fullscreen, setFullscreen] = useState(false);
   const [duration, setDuration] = useState(0);
   const [current, setCurrent] = useState(0);
   const [error, setError] = useState(false);
   const [captions, setCaptions] = useState(Boolean(captionsUrl));
 
+  const total = duration || (videoUrl === bundledVideo ? bundledDuration : 0);
+  const currentLabel = timeLabel(current);
+  const durationLabel = total ? timeLabel(total) : '–:––';
+
+  function updateDuration(element: HTMLVideoElement) {
+    setDuration(Number.isFinite(element.duration) ? element.duration : 0);
+  }
+
   useEffect(() => {
-    if (video.current && Number.isFinite(video.current.duration)) setDuration(video.current.duration);
+    const element = video.current;
+    if (element && element.readyState >= HTMLMediaElement.HAVE_METADATA) updateDuration(element);
+
+    function syncFullscreen() {
+      setFullscreen(document.fullscreenElement === player.current);
+    }
+    document.addEventListener('fullscreenchange', syncFullscreen);
+    return () => document.removeEventListener('fullscreenchange', syncFullscreen);
   }, []);
 
-  async function togglePlay() {
+  async function togglePlay(event: MouseEvent<HTMLButtonElement>) {
     const element = video.current;
     if (!element) return;
-    if (!element.paused) { element.pause(); return; }
-    try { await element.play(); } catch { setError(true); }
+    if (!element.paused) {
+      element.pause();
+      return;
+    }
+
+    pointerStarted.current = event.detail > 0;
+    setError(false);
+    try {
+      await element.play();
+    } catch (reason) {
+      if (!(reason instanceof DOMException && reason.name === 'AbortError')) setError(true);
+    }
   }
 
-  function onPlay() {
-    if (!started && pointerStarted.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      video.current?.animate(
-        [{ opacity: 0.25, transform: 'scale(0.92)' }, { opacity: 1, transform: 'scale(1)' }],
-        { duration: 280, easing: 'cubic-bezier(.23,1,.32,1)' },
+  function revealVideo() {
+    if (started) return;
+    if (pointerStarted.current && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cover.current?.animate(
+        [{ opacity: 1, clipPath: 'inset(0)' }, { opacity: 0, clipPath: 'inset(0 23%)' }],
+        { duration: 300, easing: 'cubic-bezier(.23,1,.32,1)' },
       );
     }
-    pointerStarted.current = false;
     setStarted(true);
-    setPlaying(true);
-    setError(false);
-    trackEvent('mitsubishi_video_play');
   }
 
-  return <section className="mt-12 overflow-hidden bg-ink-900 text-paper" aria-label="Presentación de Fuera de Ruta">
-    <section className="grid items-center gap-8 p-6 md:grid-cols-2 md:gap-12 md:p-12">
-      <section className="order-2 md:order-1">
-        <p className="font-mono text-xs uppercase tracking-widest text-red-500">Una conversación para Mitsubishi</p>
-        <h3 className="mt-5 max-w-md font-display text-5xl leading-none md:text-7xl">HABLEMOS DE FUERA DE RUTA</h3>
-        <p className="mt-5 max-w-sm text-base leading-relaxed text-paper/70">Una idea para llevar las historias de Honduras un poco más lejos.</p>
+  async function toggleFullscreen() {
+    const element = video.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null;
+    try {
+      if (document.fullscreenElement === player.current) {
+        await document.exitFullscreen();
+      } else if (document.fullscreenEnabled && player.current?.requestFullscreen) {
+        await player.current.requestFullscreen();
+      } else {
+        element?.webkitEnterFullscreen?.();
+      }
+    } catch {
+      element?.webkitEnterFullscreen?.();
+    }
+  }
+
+  function toggleCaptions() {
+    const track = video.current?.textTracks[0];
+    if (!track) return;
+    track.mode = captions ? 'hidden' : 'showing';
+    setCaptions(!captions);
+  }
+
+  return (
+    <VStack
+      as="figure"
+      ref={player}
+      gap={0}
+      aria-label="Video de presentación de Fuera de Ruta"
+      className="group m-0 w-full min-w-0 overflow-hidden bg-ink-950 text-paper"
+    >
+      <section className="relative aspect-square w-full overflow-hidden bg-ink-900 sm:aspect-proposal-video group-[:fullscreen]:min-h-0 group-[:fullscreen]:flex-1 group-[:fullscreen]:aspect-auto">
+        <video
+          ref={video}
+          src={videoUrl}
+          playsInline
+          preload="metadata"
+          poster={poster}
+          className="absolute inset-0 size-full object-contain"
+          onLoadedMetadata={(event) => updateDuration(event.currentTarget)}
+          onDurationChange={(event) => updateDuration(event.currentTarget)}
+          onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)}
+          onPlay={() => {
+            setPlaying(true);
+            trackEvent('mitsubishi_video_play');
+          }}
+          onPlaying={revealVideo}
+          onPause={() => setPlaying(false)}
+          onEnded={() => setPlaying(false)}
+          onVolumeChange={(event) => setMuted(event.currentTarget.muted)}
+          onError={() => setError(true)}
+        >
+          {captionsUrl && <track kind="captions" src={captionsUrl} srcLang="es" label="Español" default />}
+          Su navegador no admite video.
+        </video>
+        <Image
+          ref={cover}
+          fill
+          unoptimized
+          src={poster}
+          alt=""
+          className={`pointer-events-none object-cover object-proposal-still group-[:fullscreen]:object-contain ${started ? 'opacity-0' : 'opacity-100'}`}
+        />
       </section>
-      <section className="order-1 mx-auto w-full max-w-xs md:order-2">
-        <section ref={player} className="relative aspect-portrait overflow-hidden bg-ink-950" aria-label="Reproductor de video">
-          <video ref={video} playsInline preload="metadata" poster="/assets/mitsubishi/presentacion-portada.webp" className="h-full w-full object-contain" onLoadedMetadata={(event) => setDuration(event.currentTarget.duration)} onDurationChange={(event) => { if (Number.isFinite(event.currentTarget.duration)) setDuration(event.currentTarget.duration); }} onTimeUpdate={(event) => { setCurrent(event.currentTarget.currentTime); if (Number.isFinite(event.currentTarget.duration) && !duration) setDuration(event.currentTarget.duration); }} onPlay={onPlay} onPause={() => setPlaying(false)} onEnded={() => setPlaying(false)} onVolumeChange={(event) => setMuted(event.currentTarget.muted)} onError={() => setError(true)}><source src={videoUrl} />{captionsUrl && <track kind="captions" src={captionsUrl} srcLang="es" label="Español" default />} Su navegador no admite video.</video>
-          {!started && <button type="button" onPointerDown={() => { pointerStarted.current = true; }} onKeyDown={() => { pointerStarted.current = false; }} onClick={togglePlay} aria-label="Reproducir presentación" className="absolute inset-0 flex items-end justify-center bg-ink-950/10 pb-28 focus-visible:outline focus-visible:outline-4 focus-visible:outline-white"><b aria-hidden="true" className="flex h-16 w-16 items-center justify-center rounded-academy-full border border-white/80 bg-ink-950/70 text-white shadow-lg transition-transform hover:scale-110 motion-reduce:transition-none"><svg viewBox="0 0 24 24" className="ml-1 h-7 w-7" fill="currentColor"><path d="M8 4.5v15l12-7.5z" /></svg></b></button>}
-          <section className="absolute inset-x-0 bottom-0 bg-ink-950/90 px-3 pb-2 pt-3" aria-label="Controles de reproducción">
-            <input type="range" min={0} max={Number.isFinite(duration) && duration > 0 ? duration : 0} step="0.1" value={Math.min(current, duration || 0)} onChange={(event) => { if (video.current) video.current.currentTime = Number(event.target.value); }} aria-label="Posición del video" aria-valuetext={`${timeLabel(current)} de ${timeLabel(duration)}`} className="block w-full accent-red-600" />
-            <section className="mt-1 flex items-center gap-1">
-              <button type="button" onPointerDown={() => { pointerStarted.current = true; }} onKeyDown={() => { pointerStarted.current = false; }} onClick={togglePlay} aria-label={playing ? 'Pausar' : 'Reproducir'} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-academy-full hover:bg-paper/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="currentColor">{playing ? <path d="M6 4h4v16H6zm8 0h4v16h-4z" /> : <path d="M7 4v16l13-8z" />}</svg></button>
-              <p className="flex-1 whitespace-nowrap font-mono text-xs tabular-nums text-white">{timeLabel(current)} / {timeLabel(duration)}</p>
-              <button type="button" onClick={() => { if (video.current) video.current.muted = !video.current.muted; }} aria-label={muted ? 'Activar sonido' : 'Silenciar'} className="flex h-11 w-11 shrink-0 items-center justify-center rounded-academy-full hover:bg-paper/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 9v6h4l5 4V5L8 9H4z" />{muted ? <path d="m17 9 4 6m0-6-4 6" /> : <path d="M16 9c1.5 1.5 1.5 4.5 0 6m2-9c3 3 3 9 0 12" />}</svg></button>
-              {captionsUrl && <button type="button" aria-label={captions ? 'Ocultar subtítulos' : 'Mostrar subtítulos'} aria-pressed={captions} onClick={() => { const track = video.current?.textTracks[0]; if (track) { track.mode = captions ? 'hidden' : 'showing'; setCaptions(!captions); } }} className="h-11 px-2 text-xs font-semibold focus-visible:outline focus-visible:outline-2 focus-visible:outline-white">CC</button>}
-              <button type="button" onClick={() => { if (document.fullscreenElement) { void document.exitFullscreen(); } else if (player.current?.requestFullscreen) { void player.current.requestFullscreen(); } else { const element = video.current as (HTMLVideoElement & { webkitEnterFullscreen?: () => void }) | null; element?.webkitEnterFullscreen?.(); } }} aria-label="Pantalla completa" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-academy-full hover:bg-paper/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-white"><svg aria-hidden="true" viewBox="0 0 24 24" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" /></svg></button>
-            </section>
+
+      <VStack as="section" gap={0} role="group" aria-label="Controles de reproducción" className="px-3 pb-1 pt-3 sm:px-5">
+        <section className="flex flex-wrap items-center justify-between gap-2">
+          <button
+            type="button"
+            onClick={togglePlay}
+            className={`inline-flex h-11 min-w-32 items-center justify-center gap-2 rounded-academy-full bg-red-700 px-4 text-sm font-semibold text-white transition-colors hover:bg-red-600 active:bg-red-800 motion-reduce:transition-none ${focus}`}
+          >
+            <svg aria-hidden="true" viewBox="0 0 24 24" className="size-4" fill="currentColor">
+              {playing ? <path d="M6 4h4v16H6zm8 0h4v16h-4z" /> : <path d="M7 4v16l13-8z" />}
+            </svg>
+            {playing ? 'Pausar' : 'Reproducir'}
+          </button>
+          <section className="flex items-center">
+            <button
+              type="button"
+              onClick={() => {
+                if (video.current) video.current.muted = !video.current.muted;
+              }}
+              aria-label={muted ? 'Activar sonido' : 'Silenciar'}
+              title={muted ? 'Activar sonido' : 'Silenciar'}
+              className={control}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+                <path d="M4 9v6h4l5 4V5L8 9H4z" />
+                {muted ? <path d="m17 9 4 6m0-6-4 6" /> : <path d="M16 9c1.5 1.5 1.5 4.5 0 6m2-9c3 3 3 9 0 12" />}
+              </svg>
+            </button>
+            {captionsUrl && (
+              <button
+                type="button"
+                aria-label="Subtítulos en español"
+                aria-pressed={captions}
+                title="Subtítulos en español"
+                onClick={toggleCaptions}
+                className={`${control} text-xs font-semibold aria-pressed:bg-paper/15 aria-pressed:text-paper`}
+              >
+                CC
+              </button>
+            )}
+            <button
+              type="button"
+              onClick={toggleFullscreen}
+              aria-label={fullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+              title={fullscreen ? 'Salir de pantalla completa' : 'Pantalla completa'}
+              className={control}
+            >
+              <svg aria-hidden="true" viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="1.8">
+                {fullscreen
+                  ? <path d="M4 9h5V4m6 0v5h5M4 15h5v5m6 0v-5h5" />
+                  : <path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5" />}
+              </svg>
+            </button>
           </section>
         </section>
-        {error && <p role="alert" className="pt-3 text-sm">No se pudo reproducir el video. <a className="underline" href={videoUrl}>Abrir video</a></p>}
-      </section>
-    </section>
-  </section>;
+
+        <section className="flex items-center gap-3">
+          <section className="relative flex min-w-0 flex-1 items-center">
+            <progress
+              aria-hidden="true"
+              tabIndex={-1}
+              max={total || 1}
+              value={current}
+              className="pointer-events-none absolute inset-x-0 h-1 w-full appearance-none overflow-hidden rounded-academy-full bg-paper/35 [&::-moz-progress-bar]:bg-red-500 [&::-webkit-progress-bar]:bg-transparent [&::-webkit-progress-value]:bg-red-500"
+            />
+            <input
+              type="range"
+              min={0}
+              max={duration || 1}
+              step="any"
+              disabled={!duration}
+              value={Math.min(current, duration)}
+              onChange={(event) => {
+                const element = video.current;
+                if (!element) return;
+                const position = Number(event.target.value);
+                element.currentTime = position;
+                setCurrent(position);
+                if (position > 0) setStarted(true);
+              }}
+              aria-label="Posición del video"
+              aria-valuetext={`${currentLabel} de ${durationLabel}`}
+              className={`${slider} ${focus}`}
+            />
+          </section>
+          <p className="shrink-0 whitespace-nowrap text-sm font-medium tabular-nums text-paper/85">{currentLabel} / {durationLabel}</p>
+        </section>
+
+        {error && (
+          <p role="alert" className="pb-3 text-sm">
+            No se pudo reproducir el video. <a className={`underline ${focus}`} href={videoUrl}>Abrir video</a>
+          </p>
+        )}
+      </VStack>
+    </VStack>
+  );
 }

@@ -1,6 +1,7 @@
 'use client';
 
 import { useEffect } from 'react';
+import { Heading } from '@astryxdesign/core/Heading';
 import { Layout, LayoutContent, VStack } from '@astryxdesign/core/Layout';
 import { trackEvent } from '@/lib/analytics';
 import { interviews } from './interviews';
@@ -27,7 +28,7 @@ const container = 'mx-auto w-full max-w-container px-6 md:px-12';
 const eyebrow = 'font-mono text-xs font-medium uppercase tracking-widest';
 const title = 'font-brand text-4xl font-semibold leading-tight tracking-tight md:text-6xl';
 
-export function Proposal({ videoUrl, captionsUrl, contactUrl }: { videoUrl: string; captionsUrl: string; contactUrl: string }) {
+export function Proposal({ videoUrl, captionsUrl, contactUrl }: { videoUrl?: string; captionsUrl: string; contactUrl: string }) {
   useEffect(() => {
     trackEvent('mitsubishi_proposal_view');
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -61,10 +62,19 @@ export function Proposal({ videoUrl, captionsUrl, contactUrl }: { videoUrl: stri
       <section className={`${container} flex items-center justify-between gap-4 border-t border-white/20 py-5 text-xs text-white/75`}><p>Cluster × Mitsubishi</p><p>Propuesta conceptual · 2027</p></section>
     </header>
 
-    <section id="propuesta" className={`${container} scroll-mt-8 py-20 md:py-32`}>
-      <section data-reveal className="grid gap-5 md:grid-cols-2 md:gap-16"><p className={`${eyebrow} text-red-400`}>La idea</p><section><h2 className={title}>Alejandra, imaginemos este viaje.</h2><p className="mt-6 max-w-xl text-lg leading-relaxed text-paper/75">Una entrevista que sale del estudio, cruza caminos de Honduras y termina en un lugar donde la conversación puede seguir sin prisa.</p></section></section>
-      {videoUrl && <ProposalVideo videoUrl={videoUrl} captionsUrl={captionsUrl} />}
-      <p className="mt-12 max-w-4xl border-l-4 border-red-700 pl-6 font-brand text-2xl font-medium leading-snug md:text-4xl">La L200 no interrumpe la historia. <strong>La lleva adelante.</strong></p>
+    <section id="propuesta" aria-labelledby="propuesta-titulo" className="bg-paper text-ink">
+      <section className={`${container} grid items-center gap-y-5 py-8 md:grid-cols-12 md:grid-rows-2 md:gap-x-8 md:gap-y-4 md:py-14 lg:gap-x-12 lg:py-16`}>
+        <Heading id="propuesta-titulo" level={2} weight="semibold" color="inherit" className="max-w-lg font-brand text-3xl leading-tight tracking-tight normal-case sm:text-4xl md:col-span-5 md:col-start-8 md:row-start-1 md:self-end lg:text-5xl xl:ml-4">
+          Alejandra, salgamos del estudio.
+        </Heading>
+        <section className="w-full min-w-0 md:col-span-7 md:col-start-1 md:row-span-2 md:row-start-1 md:max-w-xl md:justify-self-end">
+          <ProposalVideo videoUrl={videoUrl} captionsUrl={captionsUrl} />
+        </section>
+        <p className="max-w-sm text-base leading-relaxed text-ink/75 md:col-span-5 md:col-start-8 md:row-start-2 md:self-start lg:text-lg xl:ml-4">
+          En cada episodio, un invitado hondureño recorre el país en la L200 mientras conversamos sobre su historia.
+        </p>
+      </section>
+      <hr className="mx-auto w-full max-w-container border-ink/15" />
     </section>
 
     <section className="bg-paper py-20 text-ink md:py-32"><section className={container}>

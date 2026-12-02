@@ -7,7 +7,8 @@ const config: Config = {
   ],
   theme: {
     extend: {
-      aspectRatio: { portrait: '9 / 16' },
+      aspectRatio: { portrait: '9 / 16', 'proposal-video': '5 / 4' },
+      objectPosition: { 'proposal-still': 'center 32%' },
       colors: {
         academy: {
           page: 'var(--academy-page)',
