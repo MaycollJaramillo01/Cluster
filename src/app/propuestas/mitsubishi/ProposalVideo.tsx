@@ -1,13 +1,11 @@
 'use client';
 
-import Image from 'next/image';
 import { useEffect, useRef, useState, type MouseEvent } from 'react';
 import { VStack } from '@astryxdesign/core/Layout';
 import { trackEvent } from '@/lib/analytics';
 
 const bundledVideo = '/assets/mitsubishi/fuera-de-ruta-presentacion.mp4';
 const bundledDuration = 116.733333;
-const poster = '/assets/mitsubishi/presentacion-portada.webp';
 const focus = 'focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white';
 const control = `grid size-11 shrink-0 place-items-center rounded-academy-full text-paper/85 hover:bg-paper/10 hover:text-paper ${focus}`;
 const slider = 'relative h-8 w-full cursor-pointer appearance-none bg-transparent disabled:cursor-default [&::-webkit-slider-runnable-track]:h-1 [&::-webkit-slider-thumb]:-mt-1 [&::-webkit-slider-thumb]:size-3 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-academy-full [&::-webkit-slider-thumb]:bg-paper [&::-moz-range-track]:h-1 [&::-moz-range-thumb]:size-3 [&::-moz-range-thumb]:rounded-academy-full [&::-moz-range-thumb]:border-0 [&::-moz-range-thumb]:bg-paper';
@@ -23,7 +21,7 @@ export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
 }) {
   const video = useRef<HTMLVideoElement>(null);
   const player = useRef<HTMLElement>(null);
-  const cover = useRef<HTMLImageElement>(null);
+  const cover = useRef<HTMLElement>(null);
   const pointerStarted = useRef(false);
   const [playing, setPlaying] = useState(false);
   const [started, setStarted] = useState(false);
@@ -108,7 +106,7 @@ export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
       as="figure"
       ref={player}
       gap={0}
-      aria-label="Video de presentación de Fuera de Ruta"
+      aria-label="Presentación de Fuera de Ruta para Mitsubishi Honduras"
       className="group m-0 w-full min-w-0 overflow-hidden bg-ink-950 text-paper"
     >
       <section className="relative aspect-square w-full overflow-hidden bg-ink-900 sm:aspect-proposal-video group-[:fullscreen]:min-h-0 group-[:fullscreen]:flex-1 group-[:fullscreen]:aspect-auto">
@@ -117,7 +115,6 @@ export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
           src={videoUrl}
           playsInline
           preload="metadata"
-          poster={poster}
           className="absolute inset-0 size-full object-contain"
           onLoadedMetadata={(event) => updateDuration(event.currentTarget)}
           onDurationChange={(event) => updateDuration(event.currentTarget)}
@@ -135,17 +132,21 @@ export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
           {captionsUrl && <track kind="captions" src={captionsUrl} srcLang="es" label="Español" default />}
           Su navegador no admite video.
         </video>
-        <Image
+        <VStack
+          as="section"
           ref={cover}
-          fill
-          unoptimized
-          src={poster}
-          alt=""
-          className={`pointer-events-none object-cover object-proposal-still group-[:fullscreen]:object-contain ${started ? 'opacity-0' : 'opacity-100'}`}
-        />
+          gap={3}
+          vAlign="center"
+          aria-hidden="true"
+          className={`pointer-events-none absolute inset-0 bg-ink-900 px-7 sm:px-12 ${started ? 'opacity-0' : 'opacity-100'}`}
+        >
+          <hr className="h-1 w-9 border-0 bg-red-600" />
+          <p className="font-display text-5xl leading-none sm:text-7xl">FUERA DE<br />RUTA</p>
+          <p className="max-w-md text-balance text-sm leading-relaxed text-paper/80 sm:text-base">Propuesta de Cluster para Mitsubishi Honduras</p>
+        </VStack>
       </section>
 
-      <VStack as="section" gap={0} role="group" aria-label="Controles de reproducción" className="px-3 pb-1 pt-3 sm:px-5">
+      <VStack as="section" gap={0} role="group" aria-label="Controles de reproducción" className="border-t border-paper/15 px-3 pb-1 pt-3 sm:px-5">
         <section className="flex flex-wrap items-center justify-between gap-2">
           <button
             type="button"
