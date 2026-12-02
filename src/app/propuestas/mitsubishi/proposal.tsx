@@ -62,19 +62,18 @@ export function Proposal({ videoUrl, captionsUrl, contactUrl }: { videoUrl?: str
       <section className={`${container} flex items-center justify-between gap-4 border-t border-white/20 py-5 text-xs text-white/75`}><p>Cluster × Mitsubishi</p><p>Propuesta conceptual · 2027</p></section>
     </header>
 
-    <section id="propuesta" aria-labelledby="propuesta-titulo" className="bg-paper text-ink">
-      <section className={`${container} grid items-center gap-y-5 py-8 md:grid-cols-12 md:grid-rows-2 md:gap-x-8 md:gap-y-4 md:py-14 lg:gap-x-12 lg:py-16`}>
-        <Heading id="propuesta-titulo" level={2} weight="semibold" color="inherit" className="max-w-lg font-brand text-3xl leading-tight tracking-tight normal-case sm:text-4xl md:col-span-5 md:col-start-8 md:row-start-1 md:self-end lg:text-5xl xl:ml-4">
+    <section id="propuesta" aria-labelledby="propuesta-titulo" className="border-y border-paper/15 bg-ink-900 text-paper">
+      <section className="mx-auto grid w-full max-w-screen-2xl items-center gap-y-4 py-5 md:grid-cols-12 md:grid-rows-2 md:gap-x-5 md:px-8 md:py-4 lg:gap-x-8 lg:px-12">
+        <Heading id="propuesta-titulo" level={2} weight="semibold" color="inherit" className="mx-5 font-brand text-3xl leading-none tracking-tight normal-case sm:mx-auto sm:w-full sm:max-w-md sm:text-4xl md:col-span-7 md:col-start-6 md:row-start-1 md:mx-0 md:max-w-xl md:self-end lg:max-w-2xl lg:text-6xl 2xl:text-7xl">
           Alejandra, salgamos del estudio.
         </Heading>
-        <section className="w-full min-w-0 md:col-span-7 md:col-start-1 md:row-span-2 md:row-start-1 md:max-w-xl md:justify-self-end">
+        <section className="w-full min-w-0 sm:mx-auto sm:max-w-md md:col-span-5 md:col-start-1 md:row-span-2 md:row-start-1 md:mx-0 md:justify-self-end">
           <ProposalVideo videoUrl={videoUrl} captionsUrl={captionsUrl} />
         </section>
-        <p className="max-w-sm text-base leading-relaxed text-ink/75 md:col-span-5 md:col-start-8 md:row-start-2 md:self-start lg:text-lg xl:ml-4">
+        <p className="mx-5 text-pretty text-base leading-relaxed text-paper/80 sm:mx-auto sm:w-full sm:max-w-md md:col-span-7 md:col-start-6 md:row-start-2 md:mx-0 md:self-start lg:max-w-xl lg:text-xl">
           En cada episodio, un invitado hondureño recorre el país en la L200 mientras conversamos sobre su historia.
         </p>
       </section>
-      <hr className="mx-auto w-full max-w-container border-ink/15" />
     </section>
 
     <section className="bg-paper py-20 text-ink md:py-32"><section className={container}>

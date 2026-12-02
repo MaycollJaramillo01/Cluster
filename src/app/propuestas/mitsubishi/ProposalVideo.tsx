@@ -109,13 +109,13 @@ export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
       aria-label="Presentación de Fuera de Ruta para Mitsubishi Honduras"
       className="group m-0 w-full min-w-0 overflow-hidden bg-ink-950 text-paper"
     >
-      <section className="relative aspect-square w-full overflow-hidden bg-ink-900 sm:aspect-proposal-video group-[:fullscreen]:min-h-0 group-[:fullscreen]:flex-1 group-[:fullscreen]:aspect-auto">
+      <section className="relative aspect-square w-full overflow-hidden bg-ink-850 sm:aspect-proposal-video group-[:fullscreen]:min-h-0 group-[:fullscreen]:flex-1 group-[:fullscreen]:aspect-auto">
         <video
           ref={video}
           src={videoUrl}
           playsInline
           preload="metadata"
-          className="absolute inset-0 size-full object-contain"
+          className={`absolute inset-0 size-full ${videoUrl === bundledVideo ? 'object-cover object-proposal-speaker' : 'object-contain'} group-[:fullscreen]:object-contain group-[:fullscreen]:object-center`}
           onLoadedMetadata={(event) => updateDuration(event.currentTarget)}
           onDurationChange={(event) => updateDuration(event.currentTarget)}
           onTimeUpdate={(event) => setCurrent(event.currentTarget.currentTime)}
@@ -138,10 +138,10 @@ export function ProposalVideo({ videoUrl = bundledVideo, captionsUrl }: {
           gap={3}
           vAlign="center"
           aria-hidden="true"
-          className={`pointer-events-none absolute inset-0 bg-ink-900 px-7 sm:px-12 ${started ? 'opacity-0' : 'opacity-100'}`}
+          className={`pointer-events-none absolute inset-0 bg-ink-850 px-7 sm:px-8 lg:px-10 ${started ? 'opacity-0' : 'opacity-100'}`}
         >
           <hr className="h-1 w-9 border-0 bg-red-600" />
-          <p className="font-display text-5xl leading-none sm:text-7xl">FUERA DE<br />RUTA</p>
+          <p className="font-display text-6xl leading-none sm:text-7xl xl:text-8xl">FUERA DE<br />RUTA</p>
           <p className="max-w-md text-balance text-sm leading-relaxed text-paper/80 sm:text-base">Propuesta de Cluster para Mitsubishi Honduras</p>
         </VStack>
       </section>
