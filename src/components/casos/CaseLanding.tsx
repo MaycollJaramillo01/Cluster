@@ -28,14 +28,14 @@ export function CaseLanding({
         visual={
           study.video ? (
             <video
-              className="absolute inset-0 h-full w-full bg-ink-950 object-cover"
+              className="absolute inset-0 h-full w-full bg-ink-950 object-cover object-[center_18%]"
               controls
               playsInline
               preload="metadata"
-              poster={study.image}
+              poster={story.heroPoster ?? study.image}
               aria-label={`Testimonio de ${study.client}`}
             >
-              <source src={study.video} type="video/mp4" />
+              <source src={story.heroVideo ?? study.video} type="video/mp4" />
             </video>
           ) : undefined
         }

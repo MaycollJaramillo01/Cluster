@@ -10,6 +10,8 @@ export type CaseLandingStory = {
   conclusions: CaseConclusion[];
   close: string;
   whatsapp: string;
+  heroVideo?: string;
+  heroPoster?: string;
 };
 
 export type CaseLandingLabels = {
@@ -69,6 +71,8 @@ const stories: Record<string, Record<Locale, CaseLandingStory>> = {
         'La conclusión de Ogyne cabe en tres ideas: pacientes nuevas de forma constante, comunicación que atrae y un acompañamiento que se nota cada día.',
       whatsapp:
         'Hola, vi el caso de Clínicas Médicas Ogyne y quiero un resultado parecido para mi negocio.',
+      heroVideo: '/assets/casos/testimonio-ogyne.mp4',
+      heroPoster: '/assets/casos/testimonio-ogyne.jpg',
     },
     en: {
       before:
@@ -91,6 +95,8 @@ const stories: Record<string, Record<Locale, CaseLandingStory>> = {
         'Ogyne’s conclusion fits in three ideas: a steady flow of new patients, communication that attracts, and support that shows up every day.',
       whatsapp:
         'Hi, I saw the Clínicas Médicas Ogyne case and I want a similar result for my business.',
+      heroVideo: '/assets/casos/testimonio-ogyne.mp4',
+      heroPoster: '/assets/casos/testimonio-ogyne.jpg',
     },
   },
   'ink-express': {
@@ -115,6 +121,8 @@ const stories: Record<string, Record<Locale, CaseLandingStory>> = {
         'La conclusión de Ink Express es de escala: más alcance, una cartera varias veces mayor y una marca que ya se reconoce fuera de la tienda.',
       whatsapp:
         'Hola, vi el caso de Ink Express y quiero hablar sobre el alcance de mi negocio.',
+      heroVideo: '/assets/casos/testimonio-ink-express.mp4',
+      heroPoster: '/assets/casos/testimonio-ink-express.jpg',
     },
     en: {
       before:
@@ -136,6 +144,8 @@ const stories: Record<string, Record<Locale, CaseLandingStory>> = {
       close:
         'Ink Express’s conclusion is about scale: more reach, a client base several times larger, and a brand that is recognized beyond the shop.',
       whatsapp: 'Hi, I saw the Ink Express case and I want to talk about reach for my business.',
+      heroVideo: '/assets/casos/testimonio-ink-express.mp4',
+      heroPoster: '/assets/casos/testimonio-ink-express.jpg',
     },
   },
   sendero: {
@@ -160,6 +170,7 @@ const stories: Record<string, Record<Locale, CaseLandingStory>> = {
         'La conclusión de Sendero une las dos partes del trabajo: una marca que se ve más y un flujo de consultas que termina en clientes.',
       whatsapp:
         'Hola, vi el caso de Sendero y quiero convertir más visitas en clientes.',
+      heroVideo: '/assets/casos/testimonio-sendero.mp4',
     },
     en: {
       before:
@@ -181,6 +192,7 @@ const stories: Record<string, Record<Locale, CaseLandingStory>> = {
       close:
         'Sendero’s conclusion joins both sides of the work: a brand that gets seen more, and a flow of inquiries that turns into clients.',
       whatsapp: 'Hi, I saw the Sendero case and I want to turn more views into clients.',
+      heroVideo: '/assets/casos/testimonio-sendero.mp4',
     },
   },
 };

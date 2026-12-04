@@ -95,6 +95,7 @@
 /* Foto de la industria: completa en móvil, recorte vertical en escritorio */
 .heroPhoto { position: relative; overflow: hidden; aspect-ratio: 3 / 2; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .heroPhoto img { object-fit: cover; }
+.heroPhotoVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; background: #111; }
 
 /* Cards (problema, razones de la garantía, casos) */
 .cards { display: grid; gap: 12px; }
