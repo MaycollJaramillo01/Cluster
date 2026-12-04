@@ -1429,7 +1429,7 @@
     ],
     "clients": [
       "Arnie's",
-      "Clínicas Médicas Ojíne",
+      "Clínicas Médicas Ogyne",
       "DermaPiel",
       "Ink Express",
       "Kielsa",
@@ -1772,58 +1772,55 @@
     ],
     "caseStudies": [
       {
-        "slug": "car-depot",
-        "client": "Car Depot",
-        "title": "Steady lead generation for vehicle sales",
-        "summary": "Campaigns and digital strategy for a U.S. vehicle business.",
-        "text": "After two months of work, we helped a U.S. vehicle business generate around 20 daily leads through campaigns and digital strategy.",
+        "slug": "clinicas-medicas-ogyne",
+        "client": "Clínicas Médicas Ogyne",
+        "title": "New patients, every day",
+        "summary": "Out of every 10 patients, 3 or 4 are new.",
+        "text": "Out of every 10 patients they see in a day, 3 or 4 are new. They highlight the personalized advertising, the fresh ideas and content that attracts people. They recommend the team for being responsible, checking in daily and pushing them to compete.",
         "metric": {
-          "value": "~20",
-          "label": "daily leads"
+          "value": "3–4",
+          "label": "of every 10 are new patients"
         },
         "services": [
-          "Campaigns",
-          "Social media",
-          "Lead generation",
-          "Sales follow-up"
-        ],
-        "industry": "Automotive"
-      },
-      {
-        "slug": "clinicas-medicas-ojine",
-        "client": "Clínicas Médicas Ojíne",
-        "title": "Digital communication for healthcare services",
-        "summary": "Digital presence and communication for a medical brand.",
-        "text": "We helped a medical brand strengthen its digital presence, communicate services better and connect with potential patients.",
-        "metric": {
-          "value": "+Presence",
-          "label": "digital & patients"
-        },
-        "services": [
-          "Social media",
+          "Advertising",
           "Content",
-          "Design",
-          "Strategy"
+          "Social media"
         ],
         "industry": "Healthcare"
       },
       {
         "slug": "ink-express",
         "client": "Ink Express",
-        "title": "Automation to serve customers better",
-        "summary": "Automation, CRM and follow-up for high message volume.",
-        "text": "A store with high message volume needed to improve service and organize sales opportunities. The solution focused on automation, CRM and follow-up.",
+        "title": "From the shop to the whole country",
+        "summary": "They could not get reach or expand nationwide.",
+        "text": "Before, they could not get wider reach or expand across the country. They report growth of up to 200% and a client base up to 9 times larger, plus brand presence. They value the commitment and the technology and marketing suggestions.",
         "metric": {
-          "value": "−Load",
-          "label": "operational with AI"
+          "value": "9×",
+          "label": "the client base"
         },
         "services": [
-          "AI",
-          "Automated WhatsApp",
-          "CRM",
-          "Workflows"
+          "Reach",
+          "Brand",
+          "Marketing"
         ],
         "industry": "Retail"
+      },
+      {
+        "slug": "sendero",
+        "client": "Sendero",
+        "title": "Views that turn into sales",
+        "summary": "They had little digital presence and no steady flow of new clients.",
+        "text": "They arrived with little digital presence and no steady flow of new clients. They stay for the strategic approach, the creativity and the trust from the first meeting. They now have more views, more sales, real inquiries and new clients.",
+        "metric": {
+          "value": "+Sales",
+          "label": "inquiries and new clients"
+        },
+        "services": [
+          "Strategy",
+          "Social media",
+          "Content"
+        ],
+        "industry": "Local brand"
       }
     ],
     "articles": [

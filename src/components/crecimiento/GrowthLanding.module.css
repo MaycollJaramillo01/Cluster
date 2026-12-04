@@ -118,6 +118,7 @@
 .ideaCopy .conclusion + .footnote { text-align: left; }
 .ideaImage { position: relative; min-height: 260px; overflow: hidden; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .ideaImage img { object-fit: cover; }
+.ideaVideo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 18%; background: #111; }
 .mathRow { display: grid; grid-template-columns: 76px 1fr; gap: 16px; align-items: center; }
 .mathNum { font-family: var(--font-display), 'Arial Narrow', Impact, sans-serif; font-size: 56px; line-height: .85; text-align: right; }
 .mathRow .label { margin-bottom: 8px; }

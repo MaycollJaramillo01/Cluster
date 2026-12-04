@@ -349,29 +349,28 @@ export const base = {
 // ─────────────────────────────────────────────────────────────
 // Casos: experiencia previa real de Cluster (no son casos de la garantía)
 // ─────────────────────────────────────────────────────────────
-const carDepot: GrowthCase = {
-  industry: 'Automotriz · Estados Unidos',
-  client: 'Car Depot',
-  problem: 'Necesitaba un flujo constante de prospectos para la venta de vehículos.',
-  work: 'Campañas publicitarias, redes sociales y seguimiento comercial.',
-  result: 'Alrededor de 20 prospectos diarios después de dos meses de trabajo.',
+const sendero: GrowthCase = {
+  industry: 'Marca local',
+  client: 'Sendero',
+  problem: 'Tenían poca presencia digital y no lograban atraer clientes nuevos de forma constante.',
+  work: 'Enfoque estratégico y creatividad desde la primera reunión.',
+  result: 'Más visualizaciones en redes, más ventas, consultas reales y clientes nuevos.',
 };
 
 const inkExpress: GrowthCase = {
   industry: 'Retail',
   client: 'Ink Express',
-  problem:
-    'Un alto volumen de mensajes dificultaba atender bien y ordenar las oportunidades comerciales.',
-  work: 'Automatización de WhatsApp, CRM y seguimiento.',
-  result: 'Consultas y oportunidades organizadas dentro de un mismo proceso.',
+  problem: 'No lograban un mayor alcance ni expandirse a nivel nacional.',
+  work: 'Presencia de marca, tecnología y marketing.',
+  result: 'Crecimiento de hasta un 200% y una cartera de clientes hasta 9 veces más grande.',
 };
 
-const ojine: GrowthCase = {
+const ogyne: GrowthCase = {
   industry: 'Salud',
-  client: 'Clínicas Médicas Ojíne',
-  problem: 'Necesitaba comunicar mejor sus servicios y conectar con pacientes potenciales.',
-  work: 'Redes sociales, contenido, diseño y estrategia.',
-  result: 'Presencia digital más sólida y una comunicación más clara de sus servicios.',
+  client: 'Clínicas Médicas Ogyne',
+  problem: 'Necesitaban atraer pacientes nuevas y renovar su comunicación.',
+  work: 'Publicidad personalizada, ideas frescas y contenido que atrae.',
+  result: 'De cada 10 pacientes del día, 3 o 4 son pacientes nuevas.',
 };
 
 // ─────────────────────────────────────────────────────────────
@@ -450,7 +449,7 @@ export const verticals: GrowthVertical[] = [
         a: 'Es uno de los casos que el sistema trabaja: responde rápido, hace preguntas para entender qué busca la persona y retoma la conversación si deja de responder. El cierre lo sigue haciendo su equipo.',
       },
     ],
-    cases: [ojine, inkExpress, carDepot],
+    cases: [ogyne, inkExpress, sendero],
     whatsappMessage: 'Hola, quiero saber si mi clínica estética califica.',
   },
   {
@@ -527,7 +526,7 @@ export const verticals: GrowthVertical[] = [
         a: 'Comparte la información que su clínica decida. Cuando el costo depende de cada caso, orienta al paciente hacia una valoración con el profesional.',
       },
     ],
-    cases: [ojine, inkExpress, carDepot],
+    cases: [ogyne, inkExpress, sendero],
     whatsappMessage: 'Hola, quiero saber si mi clínica odontológica califica.',
   },
   {
@@ -597,7 +596,7 @@ export const verticals: GrowthVertical[] = [
         a: 'No. Atiende consultas administrativas: servicios, horarios, disponibilidad y citas. Las preguntas clínicas se derivan al personal de salud.',
       },
     ],
-    cases: [ojine, inkExpress, carDepot],
+    cases: [ogyne, inkExpress, sendero],
     whatsappMessage: 'Hola, quiero saber si mi clínica médica califica.',
   },
   {
@@ -666,7 +665,7 @@ export const verticals: GrowthVertical[] = [
         a: 'Durante el análisis revisamos cómo trabaja su equipo y definimos cómo se organizan las consultas y en qué momento pasa cada oportunidad a un asesor. La venta la sigue haciendo el asesor.',
       },
     ],
-    cases: [carDepot, inkExpress],
+    cases: [sendero, inkExpress],
     whatsappMessage: 'Hola, quiero saber si mi inmobiliaria califica.',
   },
   {
@@ -730,7 +729,7 @@ export const verticals: GrowthVertical[] = [
         a: 'Sí. El sistema reúne el contexto inicial del proyecto y ayuda a coordinar la llamada o la visita. La cotización la sigue haciendo su equipo.',
       },
     ],
-    cases: [carDepot, inkExpress],
+    cases: [sendero, inkExpress],
     whatsappMessage: 'Hola, quiero saber si mi empresa de construcción califica.',
   },
 ];
