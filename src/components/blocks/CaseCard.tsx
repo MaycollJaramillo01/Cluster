@@ -16,7 +16,7 @@ export function CaseCard({
 }) {
   const tc = useTranslations('Common');
   const linkClass =
-    'mt-6 inline-flex items-center gap-2 self-start border-b border-ink-950 pb-1 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-950 transition-all group-hover:gap-3';
+    'inline-flex items-center gap-2 self-start border-b border-ink-950 pb-1 font-mono text-xs font-semibold uppercase tracking-[0.14em] text-ink-950 transition-all group-hover:gap-3';
 
   return (
     <Reveal
@@ -95,17 +95,18 @@ export function CaseCard({
             </span>
           ))}
         </div>
-        {study.instagram ? (
-          <a href={study.instagram} target="_blank" rel="noopener noreferrer" className={linkClass}>
-            Instagram
-            <Icon name="arrow-right" size={16} />
-          </a>
-        ) : (
-          <Link href="/casos-de-exito" className={linkClass}>
+        <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+          <Link href={`/casos-de-exito/${study.slug}`} className={linkClass}>
             {tc('seeCase')}
             <Icon name="arrow-right" size={16} />
           </Link>
-        )}
+          {study.instagram ? (
+            <a href={study.instagram} target="_blank" rel="noopener noreferrer" className={linkClass}>
+              Instagram
+              <Icon name="arrow-right" size={16} />
+            </a>
+          ) : null}
+        </div>
       </div>
     </Reveal>
   );
