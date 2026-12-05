@@ -41,11 +41,23 @@ export default async function CasosPage({ params }: PageParams) {
       />
 
       <PageHero
-        image={{ src: '/assets/stock/meeting.jpg', alt: t('heroImageAlt') }}
+        mediaFirstOnMobile
         eyebrow={t('heroEyebrow')}
         title={t('heroTitle')}
         subtitle={t('heroSubtitle')}
         whatsappMessage={t('heroWhatsapp')}
+        visual={
+          <video
+            className="absolute inset-0 h-full w-full bg-ink-950 object-cover object-[center_18%]"
+            controls
+            playsInline
+            preload="metadata"
+            poster="/assets/casos/testimonio-ogyne.jpg"
+            aria-label={t('heroImageAlt')}
+          >
+            <source src="/assets/casos/testimonio-ogyne.mp4" type="video/mp4" />
+          </video>
+        }
       />
 
       <Section tone="light">
