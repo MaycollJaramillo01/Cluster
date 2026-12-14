@@ -252,7 +252,10 @@ export async function POST(request: Request) {
       details: leadDetails(data),
     }, request);
   } catch (error) {
-    console.error('[podcast-lead] crm:', error);
+    console.error('[podcast-lead] crm:', error instanceof Error ? error.name : 'error');
+    if (process.env.CRM_INGEST_URL || process.env.CRM_INGEST_TOKEN) {
+      return NextResponse.json({ ok: false, error: 'crm_unavailable' }, { status: 503 });
+    }
   }
 
   const subject = `Cluster Podcast | ${kind} | ${nombre}`;
@@ -301,6 +304,7 @@ export async function POST(request: Request) {
     }
   }
 
+  if (process.env.CRM_INGEST_URL) channels.push('crm');
   if (channels.length > 0) {
     return NextResponse.json({ ok: true, channels });
   }

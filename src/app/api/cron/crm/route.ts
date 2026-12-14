@@ -29,6 +29,9 @@ export async function GET(request: Request) {
   const result: Record<string, unknown> & { automations: number; sent: number; failed: number; expired: number } = { automations: 0, sent: 0, failed: 0, expired: 0 };
   try {
     result.leadsRelayed = await retryLeadRelay().catch(() => 'failed');
+    if (result.leadsRelayed === 'failed' && process.env.CRM_OPERATIONS_ENABLED === 'false') {
+      return NextResponse.json(result, { status: 503 });
+    }
     if (process.env.CRM_OPERATIONS_ENABLED === 'false') return NextResponse.json(result);
     result.automations = await processDue(200);
     result.expired = await expireTransfers();
@@ -65,5 +68,5 @@ export async function GET(request: Request) {
     await alertTeam('tarea programada', error);
     return NextResponse.json({ ...result, error: 'failed' }, { status: 500 });
   }
-  return NextResponse.json(result);
+  return NextResponse.json(result, { status: result.leadsRelayed === 'failed' ? 503 : 200 });
 }

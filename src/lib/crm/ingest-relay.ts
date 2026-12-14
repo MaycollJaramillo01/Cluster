@@ -70,6 +70,8 @@ export async function relayLead(request: Request, lead: {
     },
   };
   for (const [key, value] of Object.entries(lead.details || {})) {
+    // Los documentos y datos de identidad permanecen en el sistema de origen.
+    if (['archivos', 'identidad', 'salarioUsd', 'portafolio', 'linkedin'].includes(key)) continue;
     event.lead.details[key] = value.slice(0, 4000);
     if (Buffer.byteLength(JSON.stringify(event)) > 31_000) delete event.lead.details[key];
   }
@@ -93,5 +95,6 @@ export async function retryLeadRelay() {
     await sql`UPDATE crm_ingest_outbox SET last_attempt_at = now() WHERE id = ${row.id}`;
     if (await sendQueued(String(row.id), String(row.payload), config)) sent += 1;
   }
+  if (sent < queued.length) throw new Error('Quedan formularios pendientes de entrega');
   return sent;
 }

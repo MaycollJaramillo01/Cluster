@@ -23,14 +23,17 @@ async function main() {
       headers: { referer: 'https://www.cluster.marketing/es/contacto?utm_campaign=qa&email=private@example.test' },
     });
     const forms = ['contacto', 'podcast-editorial', 'ruta-local', 'acuerdo-proveedores', 'empleo-qa'];
-    for (const form of forms) await captureLead({ name: 'Prueba', email: 'qa@example.test', form }, request);
+    for (const form of forms) await captureLead({ name: 'Prueba', email: 'qa@example.test', form, details: { identidad: 'privado', archivos: 'privado' } }, request);
     const sql = await crm();
     const [pending] = await sql`SELECT count(*)::int AS total FROM crm_ingest_outbox`;
     assert.equal(pending.total, forms.length);
+    assert.ok(!JSON.stringify(sent).includes('privado'));
     assert.deepEqual(await sql`SELECT id FROM contacts WHERE email = 'qa@example.test'`, []);
     assert.deepEqual(sent.map((event) => event.lead.form), forms);
     assert.ok(sent.every((event) => event.path === '/es/contacto' && event.campaign === 'qa' && !event.lead.automate));
 
+    await assert.rejects(retryLeadRelay(), /pendientes/);
+    assert.equal((await sql`SELECT id FROM crm_ingest_outbox`).length, forms.length);
     available = true;
     assert.equal(await retryLeadRelay(), forms.length);
     assert.deepEqual(new Set(sent.slice(5).map((event) => event.id)), new Set(sent.slice(0, 5).map((event) => event.id)));

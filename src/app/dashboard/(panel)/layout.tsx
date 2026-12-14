@@ -16,7 +16,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   try {
     const counts = await sidebarCounts();
     try {
-      await processDue();
+      if (process.env.CRM_OPERATIONS_ENABLED !== 'false') await processDue();
     } catch {
       // Una automatización pendiente no debe tumbar el panel.
     }

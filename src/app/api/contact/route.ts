@@ -183,7 +183,10 @@ export async function POST(request: Request) {
       details: leadDetails(lead),
     }, request);
   } catch (error) {
-    console.error('[contact] crm:', error);
+    console.error('[contact] crm:', error instanceof Error ? error.name : 'error');
+    if (process.env.CRM_INGEST_URL || process.env.CRM_INGEST_TOKEN) {
+      return NextResponse.json({ ok: false, error: 'crm_unavailable' }, { status: 503 });
+    }
   }
 
   const subject = lead.servicio
@@ -235,7 +238,7 @@ export async function POST(request: Request) {
     });
   } catch (error) {
     console.error('[contact] email error:', error);
-    console.info('[contact] lead fallback log:', { subject, body, lead });
+    if (process.env.CRM_INGEST_URL) return NextResponse.json({ ok: true, channel: 'crm' });
     return NextResponse.json(
       {
         ok: false,

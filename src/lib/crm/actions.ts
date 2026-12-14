@@ -99,7 +99,7 @@ export async function createContact(formData: FormData) {
     const idTag = await tagIdFor(tag);
     await sql`INSERT INTO contact_tags (contact_id, tag_id) VALUES (${id}, ${idTag}) ON CONFLICT DO NOTHING`;
   }
-  await startAutomations(id);
+  if (process.env.CRM_OPERATIONS_ENABLED !== 'false') await startAutomations(id);
   refresh();
   redirect(`/dashboard/contactos/${id}`);
 }
@@ -208,10 +208,10 @@ export async function importContacts(formData: FormData) {
         ON CONFLICT DO NOTHING
       `;
     }
-    await queueAutomations(String((inserted[0] as { id: string }).id));
+    if (process.env.CRM_OPERATIONS_ENABLED !== 'false') await queueAutomations(String((inserted[0] as { id: string }).id));
   }
   refresh();
-  await processDue(20);
+  if (process.env.CRM_OPERATIONS_ENABLED !== 'false') await processDue(20);
   const tope = pending.length > limited.length ? '&tope=1' : '';
   redirect(`/dashboard/contactos?importados=${imported}${tope}`);
 }
@@ -423,6 +423,7 @@ export async function saveCampaign(formData: FormData) {
   if (status === 'enviada' && !alreadySent) {
     // El lote lee asunto y cuerpo de la fila: se guardan antes de encolar.
     await sql`UPDATE campaigns SET subject = ${field(formData, 'subject') || name}, body = ${field(formData, 'body') || null} WHERE id = ${id}`;
+    if (process.env.CRM_OPERATIONS_ENABLED === 'false') redirect('/dashboard/mensajes/campanas?error=inactivo');
     const queued = await queueCampaign(id, channel);
     if (!queued.ready) redirect(`/dashboard/mensajes/campanas/${id}?error=${queued.reason}`);
     const first = await processCampaignSends(40, id);

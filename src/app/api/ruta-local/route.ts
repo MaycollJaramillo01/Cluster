@@ -15,6 +15,9 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: false, error: 'invalid_json' }, { status: 400 });
   }
 
+  if (!lead || typeof lead.nombre !== 'string' || !lead.nombre.trim()) {
+    return NextResponse.json({ ok: false, error: 'missing_name' }, { status: 400 });
+  }
   const nombre = String(lead.nombre ?? '').trim();
   if (nombre) {
     try {
@@ -27,14 +30,17 @@ export async function POST(request: Request) {
         details: leadDetails(lead),
       }, request);
     } catch (error) {
-      console.error('[ruta-local] crm:', error);
+      console.error('[ruta-local] crm:', error instanceof Error ? error.name : 'error');
+      if (process.env.CRM_INGEST_URL || process.env.CRM_INGEST_TOKEN) {
+        return NextResponse.json({ ok: false, error: 'crm_unavailable' }, { status: 503 });
+      }
     }
   }
 
   const webhook = process.env.GHL_RUTA_LOCAL_WEBHOOK_URL;
   if (!webhook) {
     // Sin webhook configurado: registramos y dejamos que el respaldo opere.
-    console.info('[ruta-local] lead recibido (sin webhook GHL):', lead);
+    // Los datos personales no se incluyen en los logs.
     return NextResponse.json({ ok: true, forwarded: false });
   }
 
