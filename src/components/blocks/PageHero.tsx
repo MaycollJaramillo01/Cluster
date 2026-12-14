@@ -27,6 +27,8 @@ type PageHeroProps = {
   videoSrc?: string;
   /** Hide the default schedule / WhatsApp row (internal pages). */
   hideCtas?: boolean;
+  /** On small screens the side media sits above the title. Desktop keeps the title on the left. */
+  mediaFirstOnMobile?: boolean;
   children?: ReactNode;
 };
 
@@ -100,6 +102,7 @@ export function PageHero({
   visual,
   videoSrc,
   hideCtas,
+  mediaFirstOnMobile = false,
   children,
 }: PageHeroProps) {
   const tc = useTranslations('Common');
@@ -111,7 +114,11 @@ export function PageHero({
   const hasMedia = Boolean(videoSrc || image || visual);
 
   return (
-    <section className="relative overflow-hidden bg-ink-950 pt-36 pb-20 sm:pt-44 sm:pb-24">
+    <section
+      className={`relative overflow-hidden bg-ink-950 pb-20 sm:pb-24 ${
+        mediaFirstOnMobile ? 'pt-24 sm:pt-28 lg:pt-36' : 'pt-36 sm:pt-44'
+      }`}
+    >
       {videoSrc ? (
         <HeroBackgroundVideo src={videoSrc} />
       ) : (
@@ -135,11 +142,19 @@ export function PageHero({
         <div
           className={
             hasSideMedia
-              ? 'grid min-w-0 grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-16'
+              ? `grid min-w-0 grid-cols-1 items-center lg:grid-cols-[1.1fr_0.9fr] lg:gap-16 ${
+                  mediaFirstOnMobile ? 'gap-8' : 'gap-12'
+                }`
               : ''
           }
         >
-          <div className={hasSideMedia ? 'min-w-0 max-w-[21rem] sm:max-w-none' : 'max-w-3xl'}>
+          <div
+            className={
+              hasSideMedia
+                ? `min-w-0 max-w-[21rem] sm:max-w-none ${mediaFirstOnMobile ? 'order-2 lg:order-1' : ''}`
+                : 'max-w-3xl'
+            }
+          >
             {eyebrow && (
               <Reveal>
                 <Eyebrow>{eyebrow}</Eyebrow>
@@ -210,7 +225,11 @@ export function PageHero({
           {!videoSrc && visual ? (
             <Reveal
               delay={160}
-              className="relative aspect-[4/3] min-w-0 overflow-hidden lg:aspect-[4/5]"
+              className={`relative min-w-0 overflow-hidden lg:aspect-[4/5] ${
+                mediaFirstOnMobile
+                  ? 'order-1 aspect-[3/4] lg:order-2'
+                  : 'aspect-[4/3]'
+              }`}
             >
               {visual}
             </Reveal>

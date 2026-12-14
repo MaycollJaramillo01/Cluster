@@ -162,13 +162,26 @@ export function GrowthLanding({ v }: { v: GrowthVertical }) {
           </div>
 
           <figure className={s.heroPhoto}>
-            <Image
-              src={v.hero.image.src}
-              alt={v.hero.image.alt}
-              fill
-              sizes="(min-width: 980px) 420px, 100vw"
-              style={{ objectPosition: v.hero.image.position }}
-            />
+            {v.slug === 'clinicas-medicas' ? (
+              <video
+                className={s.heroPhotoVideo}
+                controls
+                playsInline
+                preload="metadata"
+                poster="/assets/casos/testimonio-ogyne.jpg"
+                aria-label="Testimonio de Clínicas Médicas Ogyne"
+              >
+                <source src="/assets/casos/testimonio-ogyne.mp4" type="video/mp4" />
+              </video>
+            ) : (
+              <Image
+                src={v.hero.image.src}
+                alt={v.hero.image.alt}
+                fill
+                sizes="(min-width: 980px) 420px, 100vw"
+                style={{ objectPosition: v.hero.image.position }}
+              />
+            )}
           </figure>
         </div>
       </section>
@@ -260,13 +273,26 @@ export function GrowthLanding({ v }: { v: GrowthVertical }) {
             <p className={s.footnote}>{base.idea.note}</p>
           </div>
           <figure className={s.ideaImage} data-reveal>
-            <Image
-              src={ideaImage.src}
-              alt={ideaImage.alt}
-              fill
-              sizes="(min-width: 900px) 42vw, 100vw"
-              style={{ objectPosition: ideaImage.position }}
-            />
+            {v.slug === 'clinicas-medicas' ? (
+              <video
+                className={s.ideaVideo}
+                controls
+                playsInline
+                preload="metadata"
+                poster="/assets/casos/clinicas-medicas-ogyne.jpg"
+                aria-label="Testimonio de Clínicas Médicas Ogyne"
+              >
+                <source src="/assets/casos/clinicas-medicas-ogyne.mp4" type="video/mp4" />
+              </video>
+            ) : (
+              <Image
+                src={ideaImage.src}
+                alt={ideaImage.alt}
+                fill
+                sizes="(min-width: 900px) 42vw, 100vw"
+                style={{ objectPosition: ideaImage.position }}
+              />
+            )}
           </figure>
         </div>
       </section>

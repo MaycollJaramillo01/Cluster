@@ -500,41 +500,49 @@ export type CaseStudy = {
   services: string[];
   industry: string;
   image: string;
+  video?: string;
+  instagram?: string;
 };
 
 export const caseStudies: CaseStudy[] = [
   {
-    slug: 'car-depot',
-    client: 'Car Depot',
-    title: 'Generación constante de leads para venta de vehículos',
-    summary: 'Campañas y estrategia digital para un negocio de vehículos en EE. UU.',
-    text: 'Después de dos meses de trabajo, ayudamos a un negocio de vehículos en Estados Unidos a generar alrededor de 20 leads diarios mediante campañas y estrategia digital.',
-    metric: { value: '~20', label: 'leads diarios' },
-    services: ['Campañas', 'Redes sociales', 'Generación de leads', 'Seguimiento comercial'],
-    industry: 'Automotriz',
-    image: '/assets/stock/automotive.jpg',
-  },
-  {
     slug: 'clinicas-medicas-ogyne',
-    client: 'Clínicas Médicas Ojíne',
-    title: 'Comunicación digital para servicios de salud',
-    summary: 'Presencia digital y comunicación para una marca médica.',
-    text: 'Apoyamos a una marca médica a fortalecer su presencia digital, comunicar mejor sus servicios y conectar con pacientes potenciales.',
-    metric: { value: '+Presencia', label: 'digital y pacientes' },
-    services: ['Redes sociales', 'Contenido', 'Diseño', 'Estrategia'],
+    client: 'Clínicas Médicas Ogyne',
+    title: 'Pacientes nuevas, cada día',
+    summary: 'De cada 10 pacientes, 3 o 4 llegan nuevas.',
+    text: 'De cada 10 pacientes que reciben al día, 3 o 4 son nuevas. Destacan la publicidad personalizada, las ideas frescas y un contenido que atrae. Recomiendan al equipo por ser responsable, estar pendiente a diario y empujarlas a competir.',
+    metric: { value: '3–4', label: 'de cada 10 son pacientes nuevas' },
+    services: ['Publicidad', 'Contenido', 'Redes sociales'],
     industry: 'Salud',
-    image: '/assets/stock/medical.jpg',
+    image: '/assets/casos/clinicas-medicas-ogyne.jpg',
+    video: '/assets/casos/clinicas-medicas-ogyne.mp4',
+    instagram: 'https://www.instagram.com/clinicasmedicasogyne/',
   },
   {
     slug: 'ink-express',
     client: 'Ink Express',
-    title: 'Automatización para atender mejor a sus clientes',
-    summary: 'Automatización, CRM y seguimiento para alto volumen de mensajes.',
-    text: 'Una tienda con alto volumen de mensajes necesitaba mejorar su atención y ordenar sus oportunidades comerciales. La solución se enfocó en automatización, CRM y seguimiento.',
-    metric: { value: '−Carga', label: 'operativa con IA' },
-    services: ['IA', 'WhatsApp automatizado', 'CRM', 'Workflows'],
+    title: 'De la tienda a todo el país',
+    summary: 'No lograban alcance ni expandirse a nivel nacional.',
+    text: 'Antes no lograban un mayor alcance ni expandirse a nivel nacional. Reportan un crecimiento de hasta un 200% y una cartera de clientes hasta 9 veces más grande, además de presencia de marca. Valoran el compromiso y las sugerencias de tecnología y marketing.',
+    metric: { value: '9×', label: 'la cartera de clientes' },
+    services: ['Alcance', 'Marca', 'Marketing'],
     industry: 'Retail',
-    image: '/assets/stock/retail.jpg',
+    image: '/assets/casos/ink-express.jpg',
+    video: '/assets/casos/ink-express.mp4',
+    instagram: 'https://www.instagram.com/ink.express/',
+  },
+  {
+    slug: 'sendero',
+    client: 'Sendero',
+    title: 'Visitas que se vuelven ventas',
+    summary: 'Tenían poca presencia digital y no atraían clientes de forma constante.',
+    text: 'Llegaron con poca presencia digital y sin un flujo constante de clientes nuevos. Siguen por el enfoque estratégico, la creatividad y la confianza de la primera reunión. Hoy tienen más visualizaciones, más ventas, consultas reales y clientes nuevos.',
+    metric: { value: '+Ventas', label: 'consultas y clientes nuevos' },
+    services: ['Estrategia', 'Redes sociales', 'Contenido'],
+    industry: 'Marca local',
+    image: '/assets/casos/sendero.jpg',
+    video: '/assets/casos/sendero.mp4',
+    instagram: 'https://www.instagram.com/senderohn/',
   },
 ];
 
@@ -545,8 +553,8 @@ export type Client = { name: string; logo: string };
 export const clients: Client[] = [
   { name: "Arnie's", logo: '/assets/logos/arnies-transparent.png' },
   {
-    name: 'Clínicas Médicas Ojíne',
-    logo: '/assets/logos/clinicas-medicas-ojine-transparent.png',
+    name: 'Clínicas Médicas Ogyne',
+    logo: '/assets/logos/clinicas-medicas-ogyne.png',
   },
   { name: 'DermaPiel', logo: '/assets/logos/dermapiel-transparent.png' },
   { name: 'Ink Express', logo: '/assets/logos/ink-express-transparent.png' },
