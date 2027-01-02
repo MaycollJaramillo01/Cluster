@@ -1,3 +1,4 @@
+import { commercialOperationsEnabled } from '@/lib/crm/operation-mode';
 import { Suspense } from 'react';
 import { redirect } from 'next/navigation';
 import { processDue } from '@/lib/crm/automations';
@@ -16,7 +17,7 @@ export default async function PanelLayout({ children }: { children: React.ReactN
   try {
     const counts = await sidebarCounts();
     try {
-      if (process.env.CRM_OPERATIONS_ENABLED !== 'false') await processDue();
+      if (commercialOperationsEnabled()) await processDue();
     } catch {
       // Una automatización pendiente no debe tumbar el panel.
     }

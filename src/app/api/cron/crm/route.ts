@@ -1,3 +1,4 @@
+import { commercialOperationsEnabled } from '@/lib/crm/operation-mode';
 import { NextResponse } from 'next/server';
 import { timingSafeEqual } from 'crypto';
 import { processDue } from '@/lib/crm/automations';
@@ -33,7 +34,7 @@ export async function GET(request: Request) {
       return NextResponse.json(result, { status: 503 });
     }
     if (process.env.CRM_OPERATIONS_ENABLED === 'false') return NextResponse.json(result);
-    result.automations = await processDue(200);
+    if (commercialOperationsEnabled()) result.automations = await processDue(200);
     result.expired = await expireTransfers();
     result.stripeAccess = await retryPendingStripePayments().catch(async (error) => {
       await alertTeam('entrega de pagos con tarjeta', error);
@@ -58,7 +59,7 @@ export async function GET(request: Request) {
       return 'failed';
     });
     // Lotes de campañas hasta acercarse al límite de la función.
-    while (Date.now() - started < 240_000) {
+    while (commercialOperationsEnabled() && Date.now() - started < 240_000) {
       const batch = await processCampaignSends(80);
       result.sent += batch.sent;
       result.failed += batch.failed;
